@@ -1,0 +1,567 @@
+/* RESET GLOBAL */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Rawline", Arial, sans-serif;
+}
+
+body {
+  background: #eef6ec;
+}
+
+/* =========================
+   HEADER FIXO
+========================= */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+
+  height: 72px;
+  padding: 0 56px;
+
+  background: #1b5e20;
+  color: #fff;
+
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+
+  display: flex;
+  align-items: center;
+
+  z-index: 1000;
+}
+
+/* =========================
+   GRID PRINCIPAL
+========================= */
+.layout {
+  display: grid;
+  grid-template-columns: 260px 1fr 360px;
+  gap: 16px;
+  padding: 16px;
+
+  margin-top: 72px;
+  height: calc(100vh - 72px);
+}
+
+/* =========================
+   SIDEBAR
+========================= */
+.sidebar {
+  background: #f4f8f3;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+}
+
+.sidebar h3 {
+  text-align: center;
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: #1b5e20;
+  margin-bottom: 20px;
+  letter-spacing: 0.4px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* =========================
+   BOTÕES
+========================= */
+.btn {
+  width: 100%;
+  padding: 14px 16px;
+  margin-bottom: 14px;
+
+  border-radius: 24px;
+  border: 1px solid #a5d6a7;
+
+  background: #ffffff;
+  cursor: pointer;
+
+  font-size: 15px;
+  font-weight: 600;
+  text-align: center;
+
+  transition: all 0.2s ease;
+}
+
+.btn:hover {
+  background: #e8f5e9;
+}
+
+.btn.ativo {
+  background: #2e7d32;
+  color: #ffffff;
+  border-color: #2e7d32;
+}
+
+/* =========================
+   MAPA
+========================= */
+.mapa-container {
+  position: relative;
+  height: 100%;
+  background: #f5f5f5;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+#mapa {
+  height: calc(100% - 52px); /* desconta a barra do mapa */
+  width: 100%;
+}
+
+/* BARRA SUPERIOR DO MAPA */
+.barra-mapa {
+  background: #2e7d32;
+  color: #fff;
+  height: 52px;
+  padding: 0 16px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  border-radius: 8px 8px 0 0;
+}
+
+.titulo-mapa {
+  font-size: 16px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+}
+
+/* =========================
+   BUSCA MUNICÍPIO
+========================= */
+.busca-municipio {
+  position: relative;
+}
+
+.busca-municipio input {
+  height: 44px;
+  min-width: 260px;
+  padding: 0 12px;
+  border: 1px solid #9e9e9e;
+  border-radius: 4px;
+  font-size: 14px;
+  background: #ffffff;
+}
+
+.busca-municipio input:focus {
+  outline: none;
+  border-color: #1351b4;
+  box-shadow: 0 0 0 2px rgba(19, 81, 180, 0.25);
+}
+
+.feedback-busca {
+  font-size: 12px;
+  margin-top: 6px;
+  color: #b71c1c;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+}
+
+/* =========================
+   PAINEL DE ANÁLISE
+========================= */
+.analise-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow-y: auto;
+
+  background: #f4f8f3;
+  padding: 16px;
+  border-radius: 12px;
+}
+
+#titulo-analise {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #1b5e20;
+  margin-bottom: 18px;
+
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* =========================
+   GRÁFICOS
+========================= */
+.grafico {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 16px 18px;
+  height: 240px;
+
+  box-shadow: 0 4px 18px rgba(0,0,0,0.08);
+
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 12px;
+}
+
+.grafico canvas {
+  width: 100% !important;
+}
+
+/* =========================
+   CARDS RESUMO
+========================= */
+.cards-resumo {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 88px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  color: #ffffff;
+}
+
+.card strong {
+  font-size: 0.75rem;
+  font-weight: 600;
+  opacity: 0.9;
+}
+
+.card span {
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+.card.temp   { background: #e53935; }
+.card.chuva  { background: #1e88e5; }
+.card.risco  { background: #fb8c00; }
+.card.pop    { background: #43a047; }
+
+
+/* ===============================
+   BOTÕES + LISTAS — PADRÃO GOV.BR
+================================ */
+
+/* botão principal */
+.btn-toggle {
+  width: 100%;
+  min-height: 52px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 12px 18px;
+  margin-bottom: 14px;
+
+  background-color: #ffffff;
+  border: 1.5px solid #9ccc9c;
+  border-radius: 999px;
+
+  font-size: 15px;
+  font-weight: 600;
+  color: #1b5e20;
+
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-toggle span:first-child {
+  flex: 1;
+  text-align: center;
+  line-height: 1.2;
+}
+
+.btn-toggle:hover {
+  background-color: #e8f5e9;
+  border-color: #66bb6a;
+}
+
+/* seta */
+.btn-toggle .seta {
+  margin-left: 12px;
+  font-size: 14px;
+  transition: transform 0.25s ease;
+}
+
+.btn-toggle .seta.aberta {
+  transform: rotate(180deg);
+}
+
+/* lista tipo bloco de notas */
+.menu-lista {
+  display: none;
+  list-style: none;
+
+  margin: 6px 0 14px 0;
+  padding: 8px 0;
+
+  background: #ffffff;
+  border-left: 4px solid #2e7d32;
+  border-radius: 8px;
+
+  box-shadow: inset 0 0 0 1px #c8e6c9;
+}
+
+.menu-lista li {
+  padding: 8px 16px;
+  font-size: 13px;
+  color: #2e2e2e;
+  cursor: pointer;
+}
+
+.menu-lista li:hover {
+  background: #e8f5e9;
+}
+.legenda-mapa {
+  position: absolute;
+  bottom: 16px;
+  left: 16px;
+
+  background: #ffffff;
+  padding: 10px 12px;
+  border-radius: 8px;
+
+  font-size: 12px;
+  line-height: 1.4;
+
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  z-index: 800;
+}
+
+/* =========================
+   LEGENDA DO MAPA
+========================= */
+.legenda-mapa ul {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0;
+}
+
+.legenda-mapa li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+
+.legenda-mapa .cor {
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  display: inline-block;
+}
+/* cores legenda precipitação */
+.cor.c1 { background: #e3f2fd; }
+.cor.c2 { background: #90caf9; }
+.cor.c3 { background: #42a5f5; }
+.cor.c4 { background: #0d47a1; }
+
+/* cores legenda temperatura */
+.cor.temp1 { background: #bbdefb; } /* frio */
+.cor.temp2 { background: #90caf9; } /* ameno */
+.cor.temp3 { background: #ffcc80; } /* quente */
+.cor.temp4 { background: #f76700; } /* muito quente */
+
+/* cores legenda umidade do ar */
+.cor.umid1 { background: #2e7d32; } /* ≥ 60% – confortável */
+.cor.umid2 { background: #fbc02d; } /* 40–59% – atenção */
+.cor.umid3 { background: #fb8c00; } /* 30–39% – alerta */
+.cor.umid4 { background: #c62828; } /* < 30% – emergência */
+
+.label-municipio {
+  pointer-events: none;
+  user-select: none;
+}
+.pp-card {
+  background: #ffffff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 18px rgba(0,0,0,0.15);
+}
+
+#painel-precipitacao {
+  height: 100%;
+  overflow-y: auto;   /* 👈 scroll interno */
+}
+
+.pp-header {
+  background: linear-gradient(135deg, #1e88e5, #0d47a1);
+  color: #fff;
+  padding: 14px;
+  font-size: 18px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.pp-item {
+  padding: 12px 16px;
+  border-bottom: 1px solid #e0e0e0;
+  font-size: 16px; /* antes: 14px */
+}
+
+.pp-item strong {
+  font-size: 15px;
+}
+
+.pp-item span {
+  font-size: 20px;
+  font-weight: 600;
+  color: #0d47a1;
+}
+
+.pp-section {
+  padding: 14px 16px;
+  font-size: 15px; /* antes: 14px */
+}
+
+.pp-section ul {
+  list-style: none;
+  padding: 0;
+  margin-top: 8px;
+}
+
+.pp-section li {
+  margin-bottom: 6px;
+}
+
+.pp-indicadores {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  padding: 14px;
+}
+
+.pp-kpi {
+  background: #f5f9ff;
+  border-left: 5px solid #1e88e5;
+  padding: 10px 12px;
+  border-radius: 8px;
+}
+
+.kpi-label {
+  display: block;
+  font-size: 12px;
+  color: #555;
+}
+
+.kpi-valor {
+  font-size: 18px;
+  font-weight: 700;
+  color: #0d47a1;
+}
+
+.pp-footer {
+  padding: 10px;
+  font-size: 12px;
+  text-align: center;
+  color: #666;
+}
+
+.pp-dashboard {
+  margin-top: 12px;
+  padding: 12px;
+  background: #f5f9ff;
+  border-radius: 10px;
+
+  max-height: 260px;     /* 👈 trava altura */
+  overflow: hidden;      /* 👈 impede estouro */
+}
+
+.pp-dashboard canvas {
+  width: 100% !important;
+  max-height: 200px !important; /* 👈 trava o gráfico */
+}
+
+.pp-dashboard h4 {
+  font-size: 16px;
+  margin-bottom: 8px;
+  color: #0d47a1;
+}
+
+/* =========================
+   PAINEL TEMPERATURA – GRÁFICO
+========================= */
+.pt-dashboard h4 {
+  font-size: 15px;
+  margin-bottom: 8px;
+  color: #b71c1c;
+}
+
+.pt-grafico {
+  height: 180px;          /* 🔒 trava a altura */
+  max-height: 180px;
+  position: relative;
+}
+
+.pt-grafico canvas {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.pt-dashboard {
+  padding: 14px;
+  height: 240px;
+  display: flex;
+  flex-direction: column;
+}
+
+.pt-dashboard canvas {
+  width: 100% !important;
+  height: 180px !important;
+}
+
+.mapa-data-hora {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+
+  background: rgba(255, 255, 255, 0.85);
+  padding: 6px 12px;
+  border-radius: 6px;
+
+  font-size: 12px;
+  font-weight: 500;
+  color: #2e2e2e;
+
+  box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+  z-index: 800;
+
+  pointer-events: none;
+}
+
+/* 💧 Painel Umidade – espaçamento visual */
+#painel-umidade .pt-dashboard {
+  margin-top: 5px;
+}
+
+#painel-umidade .pt-dashboard h4 {
+  margin-bottom: 12px;
+}
+#painel-precipitacao ul,
+#painel-precipitacao li,
+#painel-precipitacao .menu,
+#painel-precipitacao .submenu {
+  display: none !important;
+}

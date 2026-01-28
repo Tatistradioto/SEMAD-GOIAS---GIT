@@ -1,0 +1,34 @@
+{
+  "municipio": "São Domingos",
+  "uf": "GO",
+  "fonte": "NASA POWER",
+  "normal_climatologica": "1991-2020",
+  "media_historica": {
+    "jan": 6,
+    "fev": 5,
+    "mar": 6,
+    "abr": 4,
+    "mai": 1,
+    "jun": 0,
+    "jul": 0,
+    "ago": 0,
+    "set": 1,
+    "out": 3,
+    "nov": 6,
+    "dez": 6
+  },
+  "observado": {
+    "jan": 6,
+    "fev": 5,
+    "mar": 6,
+    "abr": 4,
+    "mai": 1,
+    "jun": 0,
+    "jul": 0,
+    "ago": 0,
+    "set": 1,
+    "out": 3,
+    "nov": 6,
+    "dez": 6
+  }
+}

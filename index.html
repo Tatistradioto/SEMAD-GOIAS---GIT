@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Goiás Resiliente | Mapa Interativo</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Leaflet -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <header class="header">
+    Goiás Resiliente – Monitoramento de Riscos Climáticos
+  </header>
+
+  <main class="layout">
+
+  <!-- 🔹 COLUNA ESQUERDA -->
+<aside class="sidebar">
+  <h3>Riscos Climáticos</h3>
+
+  <!-- VISÃO GERAL -->
+<button class="btn ativo" onclick="ativarVisaoGeral()">
+  Visão Geral
+</button>
+
+  <!-- 🔥 AMEAÇAS -->
+<button class="btn btn-toggle" onclick="toggleMenu('ameacas')">
+  <span>Ameaças</span>
+  <span class="seta">⌄</span>
+</button>
+
+<ul id="menu-ameacas" class="menu-lista">
+  <li onclick="ativarAmeaca('precipitacao')">🌧️ Precipitação</li>
+  <li onclick="ativarAmeaca('temperatura')">🔥 Temperatura</li>
+  <li onclick="ativarAmeaca('umidade')">💧 Umidade do Ar</li>
+  <li onclick="ativarAmeaca('chuvas_intensas')">🌧️ Chuvas Intensas</li>
+  <li onclick="ativarAmeaca('temporal')">⛈️ Temporal</li>
+  <li onclick="ativarAmeaca('raio')">⚡ Raio</li>
+  <li onclick="ativarAmeaca('vendaval')">🌬️ Vendaval</li>
+  <li onclick="ativarAmeaca('inundacao')">🌊 Perigo de Inundação</li>
+  <li onclick="ativarAmeaca('deslizamento')">⛰️ Risco de Deslizamento</li>
+  <li onclick="ativarAmeaca('erosao')">🪨 Suscetibilidade de Erosão</li>
+  <li onclick="ativarAmeaca('erodibilidade')">📉 Índice de Erodibilidade</li>
+  <li onclick="ativarAmeaca('incendio')">🔥 Incêndios</li>
+  <li onclick="ativarAmeaca('doencas')">🫁 Doenças Respiratórias</li>
+  <li onclick="ativarAmeaca('epidemias')">🦠 Epidemias e Infestações</li>
+</ul>
+
+<!-- 🔹 EXPOSIÇÃO -->
+
+<button class="btn btn-toggle" onclick="toggleMenu('exposicao')">
+  <span>Exposição</span>
+  <span class="seta">⌄</span>
+</button>
+
+<ul id="menu-exposicao" class="menu-lista">
+  <li onclick="ativarExposicao('densidade_etaria')">
+    👥 Densidade demográfica por faixa etária
+  </li>
+  <li onclick="ativarExposicao('tgca')">
+    📈 TGCA
+  </li>
+  <li onclick="ativarExposicao('populacao_risco')">
+    🚨 População em risco alto ou muito alto
+  </li>
+  <li onclick="ativarExposicao('empreendimentos')">
+    🏭 Grandes empreendimentos em zonas perigosas
+  </li>
+  <li onclick="ativarExposicao('equipamentos_publicos')">
+    🏥 Escolas, hospitais e espaços públicos em risco
+  </li>
+  <li onclick="ativarExposicao('agropecuaria')">
+    🌾 Áreas da agropecuária sob ameaça climática
+  </li>
+  <li onclick="ativarExposicao('obitos')">
+    ⚠️ Óbitos relacionados a eventos perigosos
+  </li>
+  <li onclick="ativarExposicao('pessoas_afetadas')">
+    🧍 Pessoas afetadas por eventos perigosos
+  </li>
+  <li onclick="ativarExposicao('edificacoes')">
+    🏠 Edificações afetadas por eventos perigosos
+  </li>
+  <li onclick="ativarExposicao('vegetacao')">
+    🌳 Cobertura vegetal nativa
+  </li>
+  <li onclick="ativarExposicao('corpos_agua')">
+    💧 Corpos d’água
+  </li>
+  <li onclick="ativarExposicao('biodiversidade')">
+    🐾 Fauna e flora (ocorrência e distribuição)
+  </li>
+</ul>
+
+
+  <!-- 🔹 SENSIBILIDADE -->
+<button class="btn btn-toggle" onclick="toggleMenu('sensibilidade')">
+  <span>Sensibilidade</span>
+  <span class="seta">⌄</span>
+</button>
+
+<ul id="menu-sensibilidade" class="menu-lista">
+
+  <li onclick="ativarSensibilidade('gini')">
+    📊 Índice de GINI
+  </li>
+
+  <li onclick="ativarSensibilidade('imcf')">
+    🧩 Índice Multidimensional de Carência das Famílias (IMCF)
+  </li>
+
+  <li onclick="ativarSensibilidade('pctis')">
+    🧑‍🤝‍🧑 PCTIs
+  </li>
+
+  <li onclick="ativarSensibilidade('idh')">
+    🌎 IDH
+  </li>
+
+  <li onclick="ativarSensibilidade('indices_seds')">
+    📑 Outros índices (SEDS)
+  </li>
+
+  <li onclick="ativarSensibilidade('aglomerados_subnormais')">
+    🏘️ Aglomerados subnormais em áreas edificadas
+  </li>
+
+  <li onclick="ativarSensibilidade('areas_impermeabilizadas')">
+    🧱 Áreas impermeabilizadas
+  </li>
+
+  <li onclick="ativarSensibilidade('infraestrutura_sanitaria')">
+    🚰 Índice de infraestrutura sanitária
+  </li>
+
+  <li onclick="ativarSensibilidade('ordenamento_urbano')">
+    🏙️ Ordenamento urbano
+  </li>
+
+  <li onclick="ativarSensibilidade('padrao_construtivo')">
+    🧱 Padrão construtivo
+  </li>
+
+  <li onclick="ativarSensibilidade('producao_agricola')">
+    🌾 Forma de produção agrícola
+  </li>
+
+  <li onclick="ativarSensibilidade('diversidade_agro')">
+    🌱 Diversidade na produção agropecuária
+  </li>
+
+  <li onclick="ativarSensibilidade('diversidade_industrial')">
+    🏭 Diversidade da produção industrial
+  </li>
+
+  <li onclick="ativarSensibilidade('setores_economicos')">
+    💼 Representação dos setores econômicos
+  </li>
+
+  <li onclick="ativarSensibilidade('decretos_emergencia')">
+    📜 Decretos de Emergência ou Calamidade Pública
+  </li>
+
+  <li onclick="ativarSensibilidade('empregos_alto_consumo')">
+    ⚡ Empregos com alto consumo de água e energia (CNAE)
+  </li>
+
+  <li onclick="ativarSensibilidade('cobertura_vegetal')">
+    🌳 Tamanho da cobertura vegetal nativa
+  </li>
+
+  <li onclick="ativarSensibilidade('fragmentos_vegetacao')">
+    🍃 Fragmentos de vegetação nativa
+  </li>
+
+  <li onclick="ativarSensibilidade('desmatamento')">
+    🪓 Desmatamento
+  </li>
+
+  <li onclick="ativarSensibilidade('disponibilidade_agua')">
+    💧 Disponibilidade de água
+  </li>
+
+  <li onclick="ativarSensibilidade('qualidade_agua')">
+    🚱 Qualidade da água
+  </li>
+
+  <li onclick="ativarSensibilidade('demanda_agua')">
+    📈 Demanda de água
+  </li>
+
+  <li onclick="ativarSensibilidade('balanco_hidrico')">
+    ⚖️ Balanço hídrico
+  </li>
+
+  <li onclick="ativarSensibilidade('nascentes')">
+    ⛲ Presença de nascentes
+  </li>
+
+  <li onclick="ativarSensibilidade('especies_invasoras')">
+    🐍 Espécies exóticas invasoras
+  </li>
+
+  <li onclick="ativarSensibilidade('capacidade_adaptacao')">
+    🛠️ Capacidade de Adaptação
+  </li>
+
+</ul>
+
+  <!-- 🔹 CAPACIDADE DE ADAPTAÇÃO -->
+<button class="btn btn-toggle" onclick="toggleMenu('adaptacao')">
+  <span>Capacidade de Adaptação</span>
+  <span class="seta">⌄</span>
+</button>
+
+<ul id="menu-adaptacao" class="menu-lista">
+
+  <li onclick="ativarAdaptacao('gestao_risco')">
+    🛡️ Gestão de risco no município
+  </li>
+
+  <li onclick="ativarAdaptacao('licenciamento_ambiental')">
+    📄 Credenciado para o licenciamento ambiental
+  </li>
+
+  <li onclick="ativarAdaptacao('medicos')">
+    🩺 Médicos por mil habitantes
+  </li>
+
+  <li onclick="ativarAdaptacao('leitos')">
+    🏥 Leitos de internação por mil habitantes
+  </li>
+
+  <li onclick="ativarAdaptacao('aps')">
+    💙 Cobertura de Atenção Primária à Saúde (APS)
+  </li>
+
+  <li onclick="ativarAdaptacao('creches_publicas')">
+    🏫 Número de creches públicas
+  </li>
+
+  <li onclick="ativarAdaptacao('creches_privadas')">
+    🏫 Número de creches privadas
+  </li>
+
+  <li onclick="ativarAdaptacao('qualidade_educacao')">
+    📚 Qualidade da educação
+  </li>
+
+  <li onclick="ativarAdaptacao('psa')">
+    🌿 Pagamento por Serviços Ambientais (PSA)
+  </li>
+
+  <li onclick="ativarAdaptacao('unidades_conservacao')">
+    🏞️ Unidades de conservação
+  </li>
+
+  <li onclick="ativarAdaptacao('areas_protegidas')">
+    🛑 Áreas protegidas
+  </li>
+
+  <li onclick="ativarAdaptacao('recuperacao_nascentes')">
+    💧 Recuperação ambiental de nascentes
+  </li>
+
+  <li onclick="ativarAdaptacao('vegetacao_urbana')">
+    🌳 Cobertura vegetal no perímetro urbano
+  </li>
+
+  <li onclick="ativarAdaptacao('erosao_drenagem')">
+    🚧 Planos ou programas de erosão/drenagem
+  </li>
+
+  <li onclick="ativarAdaptacao('ppcdqif')">
+    🔥 Contemplados pelo PPCDQIF
+  </li>
+
+  <li onclick="ativarAdaptacao('arrecadacao')">
+    💰 Arrecadação municipal
+  </li>
+
+  <li onclick="ativarAdaptacao('conselho_meio_ambiente')">
+    ♻️ Conselho Municipal de Meio Ambiente
+  </li>
+
+</ul>
+
+</aside>
+
+<!-- 🔹 MAPA (CENTRO) -->
+<section class="mapa-container">
+
+  <div class="barra-mapa">
+
+    <div class="titulo-mapa">
+      🗺️ Mapa de Riscos Climáticos – Estado de Goiás
+    </div>
+
+    <div class="busca-municipio">
+      <label for="buscaMunicipio" class="sr-only">
+        Buscar município
+      </label>
+
+      <input
+        id="buscaMunicipio"
+        type="text"
+        list="listaMunicipios"
+        placeholder="Buscar município"
+      />
+
+      <datalist id="listaMunicipios"></datalist>
+    </div>
+
+  </div>
+
+  <div id="mapa"></div>
+
+  <!-- 🔥 LEGENDA PRECIPITAÇÃO -->
+<div id="legenda-mapa" class="legenda-mapa" style="display:none">
+  <strong>🌧️ Precipitação (mm)</strong>
+  <ul>
+    <li><span class="cor c1"></span> 0 – 20 mm</li>
+    <li><span class="cor c2"></span> 21 – 50 mm</li>
+    <li><span class="cor c3"></span> 51 – 80 mm</li>
+    <li><span class="cor c4"></span> &gt; 80 mm</li>
+  </ul>
+</div>
+
+<div id="mapa-data-hora" class="mapa-data-hora">
+   --/--/----  --:--
+</div>
+
+<!-- 🔥 LEGENDA TEMPERATURA -->
+<div id="legenda-temperatura" class="legenda-mapa" style="display:none">
+  <strong>🔥 Temperatura (°C)</strong>
+  <ul>
+    <li><span class="cor temp1"></span> ≤ 20 °C (Frio)</li>
+    <li><span class="cor temp2"></span> 21 – 25 °C (Ameno)</li>
+    <li><span class="cor temp3"></span> 26 – 30 °C (Quente)</li>
+    <li><span class="cor temp4"></span> &gt; 30 °C (Muito quente)</li>
+  </ul>
+</div>
+
+
+<!-- 💧 LEGENDA UMIDADE DO AR -->
+<div id="legenda-umidade" class="legenda-mapa" style="display:none">
+  <strong>💧 Umidade do Ar (%)</strong>
+  <ul>
+    <li><span class="cor umid1"></span> ≥ 60% (Confortável)</li>
+    <li><span class="cor umid2"></span> 40 – 59% (Atenção)</li>
+    <li><span class="cor umid3"></span> 30 – 39% (Alerta)</li>
+    <li><span class="cor umid4"></span> &lt; 30% (Emergência)</li>
+  </ul>
+</div>
+
+</section>
+
+<!-- 🌡️ PAINEL DE PRECIPITAÇÃO -->
+<div id="painel-precipitacao" class="pp-card" style="display:none">
+
+  <div class="pp-header">
+    🌧️ Monitoramento de Precipitação
+  </div>
+
+  <div class="pp-item">
+    📍 <strong>Município:</strong>
+    <span id="pp-municipio">—</span>
+  </div>
+
+  <div class="pp-item">
+    🌧️ <strong>Precipitação atual:</strong>
+    <span id="pp-chuva">— mm</span>
+  </div>
+
+  <div class="pp-item">
+    📊 <strong>Classificação:</strong>
+    <span id="pp-classificacao">—</span>
+  </div>
+
+  <!-- 📊 GRÁFICO -->
+  <div class="pt-dashboard">
+    <h4>📊 Precipitação – Últimos Meses</h4>
+    <div class="pt-grafico">
+      <canvas id="grafico-pp-dashboard"></canvas>
+    </div>
+
+  </div>
+
+</div>
+
+<!-- 🌡️ PAINEL DE TEMPERATURA -->
+<div id="painel-temperatura" class="pp-card" style="display:none">
+
+  <div class="pp-header" style="background:linear-gradient(135deg,#e53935,#b71c1c)">
+    🌡️ Monitoramento de Temperatura
+  </div>
+
+  <div class="pp-item">
+    📍 <strong>Município:</strong>
+    <span id="temp-municipio">—</span>
+  </div>
+
+  <div class="pp-item">
+    🌡️ <strong>Temperatura atual:</strong>
+    <span id="temp-atual">— °C</span>
+  </div>
+
+  <div class="pp-item">
+    🔥 <strong>Sensação térmica:</strong>
+    <span id="temp-sensacao">— °C</span>
+  </div>
+
+  <div class="pp-item">
+    📊 <strong>Classificação:</strong>
+    <span id="temp-classificacao">—</span>
+  </div>
+
+  <!-- 📈 ANOMALIA DE TEMPERATURA -->
+  <div class="pt-dashboard">
+    <h4>📈 Anomalia de Temperatura (°C)</h4>
+    <div class="pt-grafico">
+      <canvas id="grafico-temp-anomalia"></canvas>
+    </div>
+  </div>
+
+  <!-- 🌙☀️ VARIAÇÃO DIURNA / NOTURNA -->
+  <div class="pt-dashboard" style="margin-top:24px">
+    <h4>🌙☀️ Temperatura Diurna x Noturna</h4>
+    <div class="pt-grafico">
+      <canvas id="grafico-temp-diurno-noturno"></canvas>
+    </div>
+  </div>
+
+</div>
+
+
+<!-- 💧 PAINEL DE UMIDADE DO AR -->
+<div id="painel-umidade" class="pp-card" style="display:none">
+
+  <div class="pp-header" style="background:linear-gradient(135deg,#26a69a,#00695c)">
+    💧 Monitoramento da Umidade do Ar
+  </div>
+
+  <div class="pp-item">
+    📍 <strong>Município:</strong>
+    <span id="umid-municipio">—</span>
+  </div>
+
+  <div class="pp-item">
+    💧 <strong>Umidade atual:</strong>
+    <span id="umid-valor">— %</span>
+  </div>
+
+  <div class="pp-item">
+    📊 <strong>Classificação:</strong>
+    <span id="umid-classificacao">—</span>
+  </div>
+
+  <div class="pp-item">
+    🚦 <strong>Status:</strong>
+    <span id="umid-status">—</span>
+  </div>
+
+  <!-- 📉 UMIDADE – ÚLTIMOS 30 DIAS -->
+<div class="pt-dashboard">
+  <h4>📉 Umidade do Ar – Últimos 30 dias</h4>
+  <div class="pt-grafico">
+    <canvas id="grafico-umidade-30d"></canvas>
+  </div>
+</div>
+
+<!-- 📊 UMIDADE – ATUAL x MÉDIA HISTÓRICA -->
+<div class="pt-dashboard" style="margin-top:20px">
+  <h4>📊 Umidade Atual × Média Histórica (1991–2020)</h4>
+  <div class="pt-grafico">
+    <canvas id="grafico-umidade-historica"></canvas>
+  </div>
+</div>
+
+</div>
+
+<!-- 🔹 PAINEL GERAL DE ANÁLISE -->
+<div id="analise-climatica" style="display:none; flex-direction:column; gap:16px">
+
+  <!-- ✅ TÍTULO DO MUNICÍPIO -->
+  <h3 id="titulo-analise" style="
+    font-size: 20px;
+    font-weight: 600;
+    color: #1b5e20;
+    margin-bottom: 8px;
+  ">
+    📊 Análise Climática
+  </h3>
+
+  <div class="grafico">
+    <canvas id="grafico-temperatura"></canvas>
+    <div id="media-anual-temp" class="media-anual">—</div>
+  </div>
+
+  <div class="grafico">
+    <canvas id="grafico-precipitacao" height="240"></canvas>
+  </div>
+
+  <div class="grafico">
+    <canvas id="grafico-risco"></canvas>
+  </div>
+
+  <div class="cards-resumo">
+    <div class="card temp">
+      <strong>Temperatura Média Anual</strong>
+      <span id="temp-media">—</span>
+    </div>
+
+    <div class="card chuva">
+      <strong>Precipitação Total</strong>
+      <span id="chuva-total">—</span>
+    </div>
+
+    <div class="card risco">
+      <strong>Nível de Risco</strong>
+      <span id="nivel-risco">—</span>
+    </div>
+
+    <div class="card pop">
+      <strong>População</strong>
+      <span id="populacao">—</span>
+    </div>
+  </div>
+
+</div>
+
+  <!-- JS (ORDEM CORRETA) -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
+
+<script src="dados-precipitacao.js" defer></script>
+<script src="menu-sidebar.js" defer></script>
+<script src="ameacas.js" defer></script>
+<script src="mapa.js" defer></script>
+<script src="analise.js" defer></script>
+
+
+
+</body>
+</html>

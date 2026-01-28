@@ -1,0 +1,34 @@
+{
+  "municipio": "Alexânia",
+  "uf": "GO",
+  "fonte": "NASA POWER",
+  "normal_climatologica": "1991-2020",
+  "media_historica": {
+    "jan": 8,
+    "fev": 8,
+    "mar": 7,
+    "abr": 4,
+    "mai": 1,
+    "jun": 0,
+    "jul": 0,
+    "ago": 0,
+    "set": 1,
+    "out": 4,
+    "nov": 7,
+    "dez": 8
+  },
+  "observado": {
+    "jan": 8,
+    "fev": 8,
+    "mar": 7,
+    "abr": 4,
+    "mai": 1,
+    "jun": 0,
+    "jul": 0,
+    "ago": 0,
+    "set": 1,
+    "out": 4,
+    "nov": 7,
+    "dez": 8
+  }
+}
